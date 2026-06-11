@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 940" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1F3A5F"/>
+    </marker>
+    <marker id="arrowR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#B23A48"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7A5C26"/>
+    </marker>
+    <style>
+      .zone { fill: none; stroke-width: 2; stroke-dasharray: 8 4; }
+      .znest { fill: none; stroke-width: 1.6; stroke-dasharray: 5 3; }
+      .z-user { stroke: #6B7280; }
+      .z-agent { stroke: #1F3A5F; }
+      .z-tool { stroke: #7A5C26; }
+      .z-data { stroke: #2E6B4F; }
+      .z-ext { stroke: #B23A48; }
+      .z-audit { stroke: #5C2E6B; }
+      .zone-label { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+      .comp { fill: #FFFFFF; stroke-width: 1.5; }
+      .comp-new { fill: #FFF7E6; stroke-width: 1.5; }
+      .comp-label { font-size: 12px; fill: #1F2937; }
+      .flow { stroke: #1F3A5F; stroke-width: 1.6; fill: none; }
+      .flow-hostile { stroke: #B23A48; stroke-width: 1.6; fill: none; stroke-dasharray: 5 3; }
+      .flow-deleg { stroke: #7A5C26; stroke-width: 1.6; fill: none; stroke-dasharray: 2 2; }
+      .flow-label { font-size: 10.5px; fill: #4B5563; }
+      .title { font-size: 18px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-size: 11.5px; fill: #6B7280; }
+      .legend-text { font-size: 11px; fill: #1F2937; }
+      .threat-tag { font-size: 10px; font-weight: 700; fill: #B23A48; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="40" y="36" class="title">Trust Boundaries — Tool-Using LLM Agent</text>
+  <text x="40" y="56" class="subtitle">Zones cross authority and content-provenance lines. Red dashed = hostile content. Amber boxes/tags added in the SANS v1.4 + OWASP Agentic v2.01 review.</text>
+
+  <!-- Z1 USER -->
+  <rect class="zone z-user" x="40" y="90" width="190" height="250" rx="10"/>
+  <text x="50" y="110" class="zone-label" fill="#6B7280">Z1 · USER</text>
+  <rect class="comp" stroke="#6B7280" x="60" y="130" width="150" height="44" rx="6"/>
+  <text x="135" y="157" class="comp-label" text-anchor="middle">Chat client / API</text>
+  <rect class="comp" stroke="#6B7280" x="60" y="190" width="150" height="44" rx="6"/>
+  <text x="135" y="217" class="comp-label" text-anchor="middle">Human operator</text>
+  <rect class="comp-new" stroke="#B23A48" x="60" y="252" width="150" height="52" rx="6"/>
+  <text x="135" y="273" class="comp-label" text-anchor="middle">Human approver</text>
+  <text x="135" y="291" class="comp-label" text-anchor="middle" font-size="10" fill="#6B7280">HITL approval gate</text>
+  <text x="204" y="266" class="threat-tag" text-anchor="end">T-E3</text>
+
+  <!-- Z6 AUDIT -->
+  <rect class="zone z-audit" x="40" y="372" width="190" height="208" rx="10"/>
+  <text x="50" y="392" class="zone-label" fill="#5C2E6B">Z6 · AUDIT</text>
+  <rect class="comp" stroke="#5C2E6B" x="60" y="410" width="150" height="40" rx="6"/>
+  <text x="135" y="435" class="comp-label" text-anchor="middle">SIEM</text>
+  <rect class="comp" stroke="#5C2E6B" x="60" y="458" width="150" height="40" rx="6"/>
+  <text x="135" y="483" class="comp-label" text-anchor="middle">Append-only log</text>
+  <text x="204" y="472" class="threat-tag" text-anchor="end">T-R1</text>
+  <rect class="comp" stroke="#5C2E6B" x="60" y="506" width="150" height="34" rx="6"/>
+  <text x="135" y="528" class="comp-label" text-anchor="middle" font-size="10">Evaluator · drift monitor</text>
+
+  <!-- Z2 AGENT CORE -->
+  <rect class="zone z-agent" x="305" y="90" width="400" height="500" rx="10"/>
+  <text x="315" y="110" class="zone-label" fill="#1F3A5F">Z2 · AGENT CORE</text>
+  <rect class="comp" stroke="#1F3A5F" x="327" y="130" width="170" height="44" rx="6"/>
+  <text x="412" y="157" class="comp-label" text-anchor="middle">Gateway / Auth</text>
+  <text x="491" y="144" class="threat-tag" text-anchor="end">T-S2</text>
+  <rect class="comp" stroke="#1F3A5F" x="515" y="130" width="170" height="44" rx="6"/>
+  <text x="600" y="150" class="comp-label" text-anchor="middle">Model gateway</text>
+  <text x="600" y="166" class="comp-label" text-anchor="middle" font-size="9.5" fill="#6B7280">system prompt · model integrity</text>
+  <text x="679" y="144" class="threat-tag" text-anchor="end">T-T4</text>
+  <rect class="comp" stroke="#1F3A5F" x="327" y="200" width="358" height="60" rx="6"/>
+  <text x="506" y="226" class="comp-label" text-anchor="middle" font-weight="700">Orchestrator / planner</text>
+  <text x="506" y="244" class="comp-label" text-anchor="middle" fill="#6B7280">system prompt · scratchpad · trace ID</text>
+  <rect class="comp" stroke="#1F3A5F" x="327" y="283" width="170" height="44" rx="6"/>
+  <text x="412" y="310" class="comp-label" text-anchor="middle">Policy engine</text>
+  <text x="491" y="297" class="threat-tag" text-anchor="end">T-E1</text>
+  <rect class="comp" stroke="#1F3A5F" x="515" y="283" width="170" height="44" rx="6"/>
+  <text x="600" y="310" class="comp-label" text-anchor="middle">Tool router</text>
+  <rect class="comp-new" stroke="#7A5C26" x="327" y="353" width="358" height="44" rx="6"/>
+  <text x="506" y="372" class="comp-label" text-anchor="middle">Agent identity / NHI</text>
+  <text x="506" y="388" class="comp-label" text-anchor="middle" font-size="9.5" fill="#6B7280">SPIFFE / DID · JIT scopes · identity chaining</text>
+  <text x="679" y="367" class="threat-tag" text-anchor="end">T-S3</text>
+  <rect class="comp" stroke="#1F3A5F" x="327" y="409" width="358" height="40" rx="6"/>
+  <text x="506" y="434" class="comp-label" text-anchor="middle">Short-term memory · KV cache (per-session)</text>
+  <text x="679" y="423" class="threat-tag" text-anchor="end">T-I2</text>
+  <rect class="comp-new" stroke="#7A5C26" x="327" y="457" width="358" height="40" rx="6"/>
+  <text x="506" y="482" class="comp-label" text-anchor="middle">Long-term memory (per-user, persistent)</text>
+  <text x="679" y="471" class="threat-tag" text-anchor="end">T-T3</text>
+  <rect class="comp" stroke="#1F3A5F" x="327" y="505" width="358" height="40" rx="6"/>
+  <text x="506" y="530" class="comp-label" text-anchor="middle" font-size="11" fill="#6B7280">Secrets vault (out-of-context, injected at execution)</text>
+  <text x="679" y="519" class="threat-tag" text-anchor="end">T-I1</text>
+
+  <!-- Z2b SUB-AGENTS -->
+  <rect class="znest z-agent" x="305" y="606" width="400" height="96" rx="10"/>
+  <text x="315" y="626" class="zone-label" fill="#1F3A5F">Z2b · SUB-AGENTS (spawned / delegated)</text>
+  <rect class="comp-new" stroke="#1F3A5F" x="327" y="640" width="170" height="48" rx="6"/>
+  <text x="412" y="668" class="comp-label" text-anchor="middle">Spawned sub-agent</text>
+  <rect class="comp-new" stroke="#1F3A5F" x="515" y="640" width="170" height="48" rx="6"/>
+  <text x="600" y="662" class="comp-label" text-anchor="middle">Sub-agent</text>
+  <text x="600" y="678" class="comp-label" text-anchor="middle" font-size="9.5" fill="#6B7280">delegation chain</text>
+
+  <!-- Z3 TOOL PLANE -->
+  <rect class="zone z-tool" x="785" y="90" width="260" height="250" rx="10"/>
+  <text x="795" y="110" class="zone-label" fill="#7A5C26">Z3 · TOOL PLANE</text>
+  <rect class="comp-new" stroke="#7A5C26" x="805" y="128" width="220" height="42" rx="6"/>
+  <text x="915" y="148" class="comp-label" text-anchor="middle">MCP servers (signed manifests)</text>
+  <text x="915" y="163" class="comp-label" text-anchor="middle" font-size="9.5" fill="#6B7280">hash-pinned descriptors</text>
+  <text x="1019" y="142" class="threat-tag" text-anchor="end">T-S1 · T-T6</text>
+  <rect class="comp" stroke="#7A5C26" x="805" y="178" width="220" height="40" rx="6"/>
+  <text x="915" y="203" class="comp-label" text-anchor="middle">RAG retriever</text>
+  <rect class="comp" stroke="#7A5C26" x="805" y="226" width="220" height="40" rx="6"/>
+  <text x="915" y="251" class="comp-label" text-anchor="middle">Internal API wrappers</text>
+  <rect class="comp" stroke="#7A5C26" x="805" y="278" width="220" height="46" rx="6"/>
+  <text x="915" y="305" class="comp-label" text-anchor="middle">Code interpreter (sandboxed)</text>
+  <text x="1019" y="292" class="threat-tag" text-anchor="end">T-E2</text>
+
+  <!-- Z4 DATA PLANE -->
+  <rect class="zone z-data" x="785" y="360" width="260" height="180" rx="10"/>
+  <text x="795" y="380" class="zone-label" fill="#2E6B4F">Z4 · DATA PLANE</text>
+  <rect class="comp" stroke="#2E6B4F" x="805" y="398" width="220" height="40" rx="6"/>
+  <text x="915" y="423" class="comp-label" text-anchor="middle">Vector store</text>
+  <rect class="comp" stroke="#2E6B4F" x="805" y="446" width="220" height="40" rx="6"/>
+  <text x="915" y="471" class="comp-label" text-anchor="middle">Document corpus</text>
+  <rect class="comp" stroke="#2E6B4F" x="805" y="494" width="220" height="24" rx="6"/>
+  <text x="915" y="510" class="comp-label" text-anchor="middle" font-size="10" fill="#4B5563">Customer data warehouse</text>
+
+  <!-- Z5 EXTERNAL -->
+  <rect class="zone z-ext" x="1120" y="90" width="200" height="300" rx="10"/>
+  <text x="1130" y="110" class="zone-label" fill="#B23A48">Z5 · EXTERNAL</text>
+  <rect class="comp" stroke="#B23A48" x="1140" y="130" width="160" height="44" rx="6"/>
+  <text x="1220" y="157" class="comp-label" text-anchor="middle">Third-party APIs</text>
+  <rect class="comp" stroke="#B23A48" x="1140" y="190" width="160" height="44" rx="6"/>
+  <text x="1220" y="217" class="comp-label" text-anchor="middle">Public web (browse)</text>
+  <rect class="comp" stroke="#B23A48" x="1140" y="250" width="160" height="44" rx="6"/>
+  <text x="1220" y="277" class="comp-label" text-anchor="middle">Partner SaaS</text>
+  <rect class="comp" stroke="#B23A48" x="1140" y="310" width="160" height="44" rx="6"/>
+  <text x="1220" y="337" class="comp-label" text-anchor="middle">Untrusted document src</text>
+
+  <!-- FLOWS -->
+  <!-- User -> Gateway -->
+  <path class="flow" d="M 230 152 L 327 152" marker-end="url(#arrow)"/>
+  <text x="268" y="145" class="flow-label" text-anchor="middle">prompt + token</text>
+
+  <!-- Policy engine -> Human approver (HITL), attacked by approval fatigue -->
+  <path class="flow-hostile" d="M 327 300 C 285 300 248 285 212 281" marker-end="url(#arrowR)"/>
+  <text x="268" y="318" class="flow-label" text-anchor="middle">approve / deny</text>
+
+  <!-- Gateway -> Orchestrator -->
+  <path class="flow" d="M 412 174 L 412 200" marker-end="url(#arrow)"/>
+  <!-- Orchestrator -> Model gateway -->
+  <path class="flow" d="M 600 200 L 600 174" marker-end="url(#arrow)"/>
+  <!-- Orchestrator <-> Tool router -->
+  <path class="flow" d="M 600 260 L 600 283" marker-end="url(#arrow)"/>
+
+  <!-- Orchestrator -> Sub-agents (delegation) -->
+  <path class="flow-deleg" d="M 506 545 L 506 640" marker-end="url(#arrowG)"/>
+  <text x="513" y="600" class="flow-label">delegate (scoped, signed)</text>
+  <text x="513" y="585" class="threat-tag">T-S4</text>
+
+  <!-- Tool router -> Tool plane -->
+  <path class="flow" d="M 685 296 L 785 200" marker-end="url(#arrow)"/>
+  <text x="745" y="220" class="flow-label" text-anchor="middle">tool call</text>
+  <text x="745" y="233" class="flow-label" text-anchor="middle">OBO · id-chain</text>
+
+  <!-- Tool plane -> Tool router (hostile content path) -->
+  <path class="flow-hostile" d="M 785 226 L 685 304" marker-end="url(#arrowR)"/>
+  <text x="745" y="301" class="threat-tag" text-anchor="middle">T-T1 / T-T5</text>
+
+  <!-- Tool plane / untrusted content -> Long-term memory (persistence, T-T3 box) -->
+  <path class="flow-hostile" d="M 785 244 C 760 360 720 470 685 474" marker-end="url(#arrowR)"/>
+
+  <!-- Tool plane -> Data plane -->
+  <path class="flow" d="M 915 324 L 915 360" marker-end="url(#arrow)"/>
+
+  <!-- Tool plane -> External (browse) -->
+  <path class="flow" d="M 1045 150 L 1120 150" marker-end="url(#arrow)"/>
+  <text x="1082" y="143" class="flow-label" text-anchor="middle">egress allowlist</text>
+
+  <!-- External -> Tool plane (hostile content) -->
+  <path class="flow-hostile" d="M 1120 212 L 1045 212" marker-end="url(#arrowR)"/>
+  <text x="1082" y="205" class="threat-tag" text-anchor="middle">T-T1 / T-I3</text>
+
+  <!-- Untrusted doc src -> Vector store -->
+  <path class="flow-hostile" d="M 1140 332 C 1095 384 1050 400 1027 416" marker-end="url(#arrowR)"/>
+  <text x="1050" y="378" class="threat-tag">T-T2</text>
+
+  <!-- Orchestrator -> Audit -->
+  <path class="flow" d="M 327 430 L 230 430" marker-end="url(#arrow)"/>
+  <text x="268" y="416" class="flow-label" text-anchor="middle">trace +</text>
+  <text x="268" y="428" class="flow-label" text-anchor="middle">signed event</text>
+
+  <!-- Tool plane -> Audit (tool execution log) -->
+  <path class="flow" d="M 785 320 C 470 560 340 525 230 492" marker-end="url(#arrow)"/>
+  <text x="430" y="562" class="flow-label" text-anchor="middle">tool execution log</text>
+
+  <!-- Legend -->
+  <g transform="translate(40,756)">
+    <text x="0" y="0" class="zone-label" fill="#1F3A5F">Legend</text>
+    <rect x="0" y="14" width="14" height="14" fill="none" stroke="#1F3A5F" stroke-width="2" stroke-dasharray="4 2"/>
+    <text x="22" y="26" class="legend-text">Trust zone (authority / provenance boundary)</text>
+    <rect x="330" y="14" width="14" height="14" class="comp-new" stroke="#7A5C26" stroke-width="1.5"/>
+    <text x="352" y="26" class="legend-text">Control / surface added in this review</text>
+    <line x1="640" y1="21" x2="680" y2="21" class="flow" marker-end="url(#arrow)"/>
+    <text x="688" y="26" class="legend-text">Authorized flow</text>
+    <line x1="820" y1="21" x2="860" y2="21" class="flow-deleg" marker-end="url(#arrowG)"/>
+    <text x="868" y="26" class="legend-text">Agent delegation</text>
+    <line x1="0" y1="49" x2="40" y2="49" class="flow-hostile" marker-end="url(#arrowR)"/>
+    <text x="48" y="54" class="legend-text">Hostile-content path (untrusted as data, dangerous if treated as instructions)</text>
+    <text x="0" y="80" class="legend-text"><tspan class="threat-tag">T-XX</tspan> = STRIDE threat ID in the write-up. New: T-S3 agent/NHI identity · T-S4 inter-agent delegation · T-T3 memory poisoning · T-T4 model/prompt integrity · T-T5 encoding evasion · T-T6 MCP rug pull · T-E3 approval fatigue.</text>
+  </g>
+
+  <!-- Caption -->
+  <text x="40" y="906" class="subtitle">Reference architecture · STRIDE-framed · Mitigations mapped to NIST AI RMF, SANS Critical AI Security Guidelines v1.4, and OWASP Top 10 for Agentic Applications · João Coelho, June 2026 (v0.4)</text>
+</svg>
